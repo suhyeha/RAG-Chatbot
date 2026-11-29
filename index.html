@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>캠퍼스 산타 우체국 | 한양대 ERICA</title>
+
     <style>
       :root {
-        color-scheme: dark;
         font-family: system-ui, "Malgun Gothic", sans-serif;
-        color: #fff1d9;
-        background: #102a31;
+        color: #233524;
+        background: #10282d;
       }
 
       * {
@@ -19,7 +19,26 @@
       body {
         margin: 0;
         min-height: 100vh;
-        background: radial-gradient(ellipse at bottom, #315652, #102a31 70%);
+        background:
+          linear-gradient(#09202422, transparent 35%),
+          url("./winter-campus.jpg") center bottom / cover no-repeat fixed,
+          #10282d;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem clamp(1rem, 3vw, 3rem);
+        color: #fff4de;
+      }
+
+      .brand {
+        font-family: "Batang", Georgia, serif;
+        font-size: clamp(1.05rem, 2vw, 1.55rem);
+        font-weight: 700;
+        text-shadow: 0 2px 8px #081717;
       }
 
       button,
@@ -27,106 +46,73 @@
         font: inherit;
       }
 
-      :focus-visible {
-        outline: 3px solid #c18931;
+      button:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #9c650f;
         outline-offset: 3px;
       }
 
-      .topbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        padding: 1.25rem clamp(1rem, 4vw, 3rem);
-        font-weight: 750;
+      button {
+        cursor: pointer;
       }
 
       .snow-toggle {
-        padding: 0.5rem 0.85rem;
-        border: 1px solid #fff1d9;
-        border-radius: 0.6rem;
-        background: #163239;
-        color: inherit;
-        cursor: pointer;
+        padding: 0.45rem 0.85rem;
+        border: 1px solid #fff4de;
+        border-radius: 0.55rem;
+        background: #10282ddb;
+        color: #fff4de;
         white-space: nowrap;
       }
 
-      .layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 3.1fr) minmax(0, 1fr);
-        align-items: center;
-        gap: clamp(0.75rem, 2vw, 2rem);
-        max-width: 90rem;
-        margin: 1rem auto 0;
-        padding: 0 clamp(1rem, 3vw, 3rem) 3rem;
-      }
-
-      .scene {
-        text-align: center;
-      }
-      .tree {
-        font-size: clamp(3.5rem, 9vw, 8rem);
-      }
-      .gifts {
-        font-size: clamp(1.5rem, 3vw, 3rem);
-      }
-      .snowman {
-        margin-top: 0.6rem;
-        font-size: clamp(2rem, 5vw, 4rem);
-      }
-
-      .campus-photo {
-        display: block;
-        width: 100%;
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
-        border: 2px solid #bc9b62;
-        border-radius: 0.9rem;
-        box-shadow: 0 0.6rem 1.6rem #07171ba8;
-      }
-
       .letter {
-        color-scheme: light;
-        color: #203624;
+        position: relative;
+        width: min(58vw, 60rem);
+        margin: 0.5rem auto 3rem;
+        padding: clamp(1.35rem, 3vw, 3rem);
         border: 8px solid transparent;
         border-radius: 1rem;
-        padding: clamp(1rem, 4vw, 3rem);
         background:
-          linear-gradient(135deg, #fffaf0, #f4e5ca) padding-box,
-          repeating-linear-gradient(-45deg, #8b2637 0 11px, #f8ead0 11px 24px)
+          linear-gradient(140deg, #fff8ea, #f1e2c7) padding-box,
+          repeating-linear-gradient(-45deg, #8b2636 0 11px, #f8ead2 11px 24px)
             border-box;
-        box-shadow: 0 1rem 3rem #08191d8c;
+        box-shadow: 0 1rem 3rem #071b20a6;
       }
 
       .heading {
-        margin-bottom: 1.5rem;
+        margin-bottom: 1.4rem;
         text-align: center;
       }
 
       .stamp {
         display: inline-grid;
         place-items: center;
-        width: 4.6rem;
-        height: 3.6rem;
-        border: 3px dotted #a6844f;
+        width: 4.5rem;
+        height: 3.5rem;
+        border: 3px dotted #a6834e;
         background: #e9d5b4;
         font-size: 2rem;
-        transform: rotate(-6deg);
+        transform: rotate(-5deg);
+      }
+
+      h1,
+      h2 {
+        font-family: "Batang", Georgia, serif;
       }
 
       h1 {
-        margin: 0.75rem 0 0.35rem;
-        font-size: clamp(1.65rem, 4vw, 3rem);
+        margin: 0.75rem 0 0.45rem;
+        font-size: clamp(1.75rem, 4vw, 3.4rem);
         line-height: 1.2;
       }
 
       .heading p {
         margin: 0;
-        color: #4a5948;
+        color: #485743;
       }
-      label,
-      h2 {
-        font-weight: 750;
+      label {
+        font-weight: 700;
       }
 
       textarea {
@@ -135,15 +121,15 @@
         min-height: 6rem;
         margin: 0.45rem 0 1rem;
         padding: 0.85rem;
-        border: 1px solid #a18d75;
-        border-radius: 0.65rem;
+        border: 1px solid #9b886e;
+        border-radius: 0.6rem;
         background: #fffdf7;
         color: inherit;
         resize: vertical;
       }
 
       textarea::placeholder {
-        color: #787166;
+        color: #756d61;
         opacity: 1;
       }
 
@@ -153,11 +139,10 @@
         margin: 0 auto;
         padding: 0.75rem;
         border: 0;
-        border-radius: 0.65rem;
+        border-radius: 0.55rem;
         background: #821e30;
         color: #fff8e9;
         font-weight: 750;
-        cursor: pointer;
       }
 
       .send:hover:not(:disabled) {
@@ -201,9 +186,9 @@
       .snow {
         position: fixed;
         inset: 0;
+        z-index: 2;
         overflow: hidden;
         pointer-events: none;
-        z-index: 2;
       }
 
       .flake {
@@ -214,7 +199,7 @@
         height: var(--size);
         border-radius: 50%;
         background: white;
-        opacity: 0.7;
+        opacity: 0.65;
         animation: fall var(--duration) var(--delay) linear infinite;
       }
 
@@ -224,75 +209,62 @@
         }
       }
 
-      @media (max-width: 780px) {
-        .layout {
-          grid-template-columns: 1fr 1fr;
+      @media (max-width: 800px) {
+        body {
+          background-attachment: scroll;
+          background-position: center top;
+          background-size:
+            auto,
+            auto 25rem;
         }
+
         .letter {
-          grid-column: 1 / -1;
-          grid-row: 1;
-        }
-        .campus-photo {
-          max-width: 16rem;
-          margin-inline: auto;
+          width: calc(100% - 1.5rem);
+          margin-top: 6rem;
+          border-width: 6px;
         }
       }
     </style>
   </head>
+
   <body>
     <div id="snow" class="snow" aria-hidden="true" hidden></div>
 
     <header class="topbar">
-      <span>캠퍼스 산타 우체국</span>
+      <span class="brand">캠퍼스 산타 우체국</span>
       <button id="snow-toggle" class="snow-toggle" type="button">
         눈 켜기
       </button>
     </header>
 
-    <div class="layout">
-      <div class="scene" aria-hidden="true">
-        <div class="tree">🎄</div>
-        <div class="gifts">🎁 🎁</div>
-      </div>
+    <main class="letter">
+      <header class="heading">
+        <span class="stamp" aria-hidden="true">🎅</span>
+        <h1>산타에게 물어보세요</h1>
+        <p>한양대 ERICA 학교생활 안내</p>
+      </header>
 
-      <main class="letter">
-        <header class="heading">
-          <span class="stamp" aria-hidden="true">🎅</span>
-          <h1>산타에게 물어보세요</h1>
-          <p>한양대 ERICA 학교생활 안내</p>
-        </header>
+      <form id="ask-form">
+        <label for="question">질문</label>
+        <textarea
+          id="question"
+          name="question"
+          placeholder="질문을 입력하세요"
+          required
+        ></textarea>
+        <button id="send" class="send" type="submit">편지 보내기</button>
+      </form>
 
-        <form id="ask-form">
-          <label for="question">질문</label>
-          <textarea
-            id="question"
-            name="question"
-            placeholder="질문을 입력하세요"
-            required
-          ></textarea>
-          <button id="send" class="send" type="submit">편지 보내기</button>
-        </form>
-
-        <section class="reply" aria-labelledby="reply-title">
-          <h2 id="reply-title">산타의 답장</h2>
-          <p id="answer" role="status"></p>
-          <ul id="sources"></ul>
-        </section>
-      </main>
-
-      <aside class="scene" aria-label="겨울의 한양대 ERICA 캠퍼스">
-        <img
-          class="campus-photo"
-          src="erica-lion.png"
-          alt="눈 덮인 한양대 ERICA 사자상과 금빛 날개 조명"
-        />
-        <div class="snowman" aria-hidden="true">⛄</div>
-      </aside>
-    </div>
+      <section class="reply" aria-labelledby="reply-title">
+        <h2 id="reply-title">산타의 답장</h2>
+        <p id="answer" role="status"></p>
+        <ul id="sources"></ul>
+      </section>
+    </main>
 
     <script>
-      const apiBaseUrl =
-        "https://7efmee1m1e.execute-api.ap-northeast-2.amazonaws.com";
+      const apiUrl =
+        "https://7efmee1m1e.execute-api.ap-northeast-2.amazonaws.com/ask";
       const officialNoticeUrl =
         "https://ehaksa.hanyang.ac.kr/notice?p_p_id=kr_ac_hanyang_bbs_web_portlet_BbsPortlet&p_p_lifecycle=0&_kr_ac_hanyang_bbs_web_portlet_BbsPortlet_action=view_message&_kr_ac_hanyang_bbs_web_portlet_BbsPortlet_messageId=237401";
 
@@ -301,6 +273,8 @@
       const send = document.querySelector("#send");
       const answer = document.querySelector("#answer");
       const sources = document.querySelector("#sources");
+      const snow = document.querySelector("#snow");
+      const snowToggle = document.querySelector("#snow-toggle");
 
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -315,23 +289,15 @@
           return;
         }
 
-        if (!apiBaseUrl.startsWith("https://")) {
-          answer.textContent = "API Gateway 주소를 먼저 설정해 주세요.";
-          return;
-        }
-
         send.disabled = true;
         answer.textContent = "관련 자료를 찾고 있어요…";
 
         try {
-          const response = await fetch(
-            apiBaseUrl.replace(/\/+$/, "") + "/ask",
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ question }),
-            },
-          );
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question }),
+          });
 
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
@@ -351,11 +317,10 @@
             try {
               filename = decodeURIComponent(filename);
             } catch {
-              // 파일명 인코딩을 해석할 수 없으면 받은 이름을 표시합니다.
+              // 인코딩을 해석할 수 없으면 원래 파일명을 표시합니다.
             }
 
             const item = document.createElement("li");
-
             if (
               filename.includes("마이크로전공") &&
               filename.toLowerCase().endsWith(".pdf")
@@ -378,14 +343,10 @@
         }
       });
 
-      const snow = document.querySelector("#snow");
-      const snowToggle = document.querySelector("#snow-toggle");
-
       function setSnow(enabled) {
         snow.hidden = !enabled;
         snowToggle.textContent = enabled ? "눈 끄기" : "눈 켜기";
         snow.replaceChildren();
-
         if (!enabled) return;
 
         const flakes = document.createDocumentFragment();
