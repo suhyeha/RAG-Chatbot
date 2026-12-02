@@ -22,7 +22,7 @@
 | API Gateway HTTP API | 웹 브라우저에서 `POST /ask` 요청을 받아 Lambda로 전달 |
 | AWS Lambda · Python | 질문 처리, 문서 검색, 답변 생성 요청과 예외 처리 |
 | Bedrock Knowledge Bases · Titan Text Embeddings V2 · S3 Vectors | S3에 올린 학교 문서를 검색할 수 있도록 준비하고 관련 문단을 조회 |
-| Claude Sonnet 5 | 검색한 문단을 바탕으로 산타 말투의 답변을 생성하도록 연결 |
+| Nova Lite | 검색한 문단을 바탕으로 산타 말투의 답변을 생성하도록 연결 |
 | IAM · CloudWatch Logs · AWS Budgets | 작업 및 실행 권한 설정, 실행 로그 확인, 비용 알림 |
 
 웹 브라우저는 CloudFront에서 화면을 받아 API Gateway로 질문을 보냅니다. Lambda는 Knowledge Base에서 관련 문단을 찾고, 그 문단과 질문을 Claude Sonnet 5에 전달합니다.
